@@ -1,6 +1,6 @@
 # Virtual environment
 env/
-
+myenv/
 # Environment variables
 .env
 googleApi.env
@@ -15,3 +15,6 @@ db.sqlite3
 google_key.json
 
 firebase_key.json
+
+project_scope.md
+Backend\myenv
