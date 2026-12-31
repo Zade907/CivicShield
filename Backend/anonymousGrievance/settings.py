@@ -60,7 +60,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'corsheaders',
 ]
-
+AUTH_USER_MODEL = "base.CustomUser"
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
