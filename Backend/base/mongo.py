@@ -8,7 +8,7 @@ load_dotenv(dotenv_path=Path('.') / 'googleApi.env')
 
 MONGO_URI = os.getenv("MONGO_URI")
 
-client = MongoClient(MONGO_URI)
+client = MongoClient(MONGO_URI, connect=False)
 db = client['grievance_db']
 grievances_collection = db['grievances']
 
