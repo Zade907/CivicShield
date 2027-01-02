@@ -1,0 +1,23 @@
+.portal { min-height:100vh; background:#f5f5ed; color:#173d35 }
+.portal-nav { display:flex; align-items:center; justify-content:space-between; padding:20px clamp(18px,7vw,120px); border-bottom:1px solid #cbd3c7 }
+.wordmark { font-size:1.55rem; font-weight:800; letter-spacing:-.06em; color:#173d35 }
+.wordmark span { color:#39785f }
+.portal-nav nav { display:flex; align-items:center; gap:20px }
+.portal-nav nav a,.portal-nav nav button { color:#173d35; font:600 .94rem system-ui }
+.portal-nav nav button,.nav-join { padding:8px 14px; border:1px solid #718a78; border-radius:5px; background:transparent; cursor:pointer }
+.portal-hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:6vw; max-width:1480px; margin:auto; padding:clamp(54px,9vw,145px) 7vw }
+.portal-hero h1,.portal-account h1 { font:normal clamp(4rem,7.8vw,8rem)/.98 Georgia,serif; letter-spacing:-.055em; color:#173d35 }
+.portal-hero h1 em { color:#367257 }
+.portal-hero p,.portal-account p { margin:24px 0; line-height:1.6; max-width:42ch }
+.portal-action { display:inline-block; background:#174c3e; color:white; padding:14px 22px; font:600 1rem system-ui; border:none; border-radius:5px; cursor:pointer }
+.city-grid { aspect-ratio:1; overflow:hidden; position:relative; border-radius:50% 50% 3px 3px; background-color:#bad2b7; background-image:repeating-linear-gradient(34deg,transparent 0 47px,#edf2df 48px 54px),repeating-linear-gradient(124deg,transparent 0 69px,#edf2df 70px 77px) }
+.city-grid:before { content:""; position:absolute; inset:-20% 15% -20% 32%; transform:rotate(28deg); border-left:28px solid #74b4aa; border-radius:48% }
+.city-grid span { position:absolute; left:53%; top:34%; display:grid; place-items:center; width:60px; height:60px; border-radius:50% 50% 50% 4px; background:#174c3e; color:white; font-size:38px }
+.portal-account { max-width:440px; margin:clamp(36px,8vh,100px) auto; padding:30px; background:white; border:1px solid #cbd3c7; border-radius:10px }
+.portal-account h1 { font-size:2.7rem }
+.portal-account label { display:grid; gap:5px; margin:16px 0; font-weight:600 }
+.portal-account input:not([type=hidden]) { padding:12px; width:100%; border:1px solid #869b8b; border-radius:4px; font:inherit }
+.portal-account button { width:100% }
+.portal-account p a { text-decoration:underline; color:#185740 }
+.portal-error { padding:12px 7vw; background:#ffebdf; color:#782914 }
+@media(max-width:720px){.portal-hero{grid-template-columns:1fr}.city-grid{max-height:240px;width:100%}.portal-account{margin:32px 16px}.portal-nav nav{gap:12px}}

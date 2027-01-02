@@ -1,0 +1,391 @@
+## Civic Shield Refinement Plan — 4 Weeks
+
+### Phase 0: Audit and Scope Lock  
+**Duration:** Day 1
+
+**Goal:** Understand the current state before changing anything.
+
+Tasks:
+
+- Run frontend and backend locally.
+- List existing features and broken flows.
+- Identify current user roles.
+- Document existing API endpoints.
+- Check database structure.
+- Check authentication and authorization.
+- Identify deployment status.
+- Create GitHub issues for each task.
+
+**Deliverable:** `PROJECT_SCOPE.md` containing:
+
+- Current features
+- Missing features
+- Known bugs
+- Final project workflow
+- Technology stack
+- Four-week task list
+
+Freeze the scope after this phase. Do not add voice, chatbot, maps, or new ML models.
+
+---
+
+## Phase 1: Core Grievance Workflow  
+**Duration:** Days 2–6
+
+**Goal:** Make the main product flow complete and reliable.
+
+### Tasks
+
+- Define grievance categories.
+- Define user roles:
+  - Anonymous reporter
+  - Registered reporter
+  - Official
+  - Administrator
+- Define complaint statuses:
+
+```text
+SUBMITTED → UNDER_REVIEW → ASSIGNED → IN_PROGRESS → RESOLVED → CLOSED
+                         ↘ REJECTED
+```
+
+- Implement valid status transitions.
+- Add rejection and closure reasons.
+- Add complaint assignment to officials.
+- Add complaint status history.
+- Add timestamps for every major action.
+- Add filtering by status, category, date, and location.
+- Add pagination to complaint lists.
+
+### Deliverable
+
+A complete demo flow:
+
+```text
+Submit complaint
+→ Complaint receives tracking ID
+→ Admin reviews it
+→ Official is assigned
+→ Official updates status
+→ Reporter tracks progress
+→ Complaint is resolved and closed
+```
+
+### Acceptance criteria
+
+- Invalid status transitions are rejected.
+- A reporter can see only their own complaint.
+- An official can access only assigned complaints.
+- Admin can view and manage all complaints.
+- Status history is preserved.
+
+---
+
+## Phase 2: Anonymous Reporting and Privacy  
+**Duration:** Days 7–11
+
+**Goal:** Make the anonymity claim technically defensible.
+
+### Tasks
+
+- Generate random complaint IDs.
+- Generate a separate tracking token.
+- Store only a hashed version of the token.
+- Allow anonymous users to check complaint status using the token.
+- Prevent anonymous users from accessing other complaints.
+- Remove sensitive data from logs.
+- Add file size and file type restrictions.
+- Rename uploaded files before storage.
+- Configure private file access.
+- Remove image metadata if possible.
+- Add a privacy notice explaining what the system does and does not protect.
+
+### Deliverable
+
+`SECURITY.md` explaining:
+
+- What “anonymous” means in Civic Shield
+- What information is stored
+- Who can access complaint data
+- How tracking tokens work
+- File-upload protections
+- Known privacy limitations
+
+### Acceptance criteria
+
+- Sequential IDs cannot be guessed.
+- Tracking a complaint does not reveal reporter identity.
+- Uploaded files are not publicly accessible by default.
+- Unauthorized users receive `403 Forbidden`.
+- Passwords, tokens, and sensitive text are not written to logs.
+
+Do not claim “complete anonymity.” Say:
+
+> Civic Shield hides reporter identity from officials and uses token-based tracking for anonymous submissions.
+
+---
+
+## Phase 3: Authentication, Authorization, and Audit Logs  
+**Duration:** Days 12–16
+
+**Goal:** Demonstrate backend security and access control.
+
+### Tasks
+
+- Secure login and registration.
+- Add password hashing.
+- Add token expiration.
+- Implement role-based permissions.
+- Protect every sensitive endpoint.
+- Add rate limiting to:
+  - Login
+  - Complaint tracking
+  - Complaint creation
+- Add audit logging.
+
+Log events such as:
+
+```text
+Complaint created
+Complaint assigned
+Status changed
+Admin viewed complaint
+File uploaded
+Failed login
+Unauthorized access attempt
+```
+
+Each audit entry should include:
+
+```text
+action
+actor
+resource
+timestamp
+previous_value
+new_value
+```
+
+### Deliverable
+
+A working admin audit-log page or API endpoint.
+
+### Acceptance criteria
+
+- Backend permissions cannot be bypassed through direct API calls.
+- Every sensitive administrative action creates an audit event.
+- Failed login attempts are recorded.
+- Rate-limited requests return `429 Too Many Requests`.
+- Officials cannot access complaints outside their assignment.
+
+---
+
+## Phase 4: Sensitive-Information Detection  
+**Duration:** Days 17–19
+
+**Goal:** Turn the ML feature into a measurable engineering component.
+
+### Tasks
+
+- Create a small labelled dataset.
+- Include examples containing:
+  - Phone numbers
+  - Emails
+  - Addresses
+  - Names
+  - Identification-number-like patterns
+  - Safe complaint text
+- Compare regex-only detection against the ML model.
+- Calculate:
+  - Precision
+  - Recall
+  - F1-score
+  - False positives
+  - False negatives
+- Add confidence scores.
+- Show a warning before complaint submission.
+- Allow users to review flagged text.
+
+### Deliverable
+
+`ML_EVALUATION.md` containing:
+
+- Dataset description
+- Detection method
+- Evaluation metrics
+- Example predictions
+- Limitations
+
+### Acceptance criteria
+
+- The system flags test examples correctly.
+- Users are warned before submitting sensitive text.
+- The feature does not automatically delete user content.
+- The UI clearly states that detection is assistance, not a guarantee.
+
+---
+
+## Phase 5: Testing and API Quality  
+**Duration:** Days 20–23
+
+**Goal:** Prove that the application works beyond a manual demo.
+
+### Backend tests
+
+Write tests for:
+
+- Registration and login
+- Complaint creation
+- Anonymous tracking
+- Complaint filtering
+- Status transitions
+- Role-based access
+- Unauthorized access
+- File validation
+- Rate limiting
+- Sensitive-information detection
+- Audit logging
+
+### API quality improvements
+
+- Standardize success responses.
+- Standardize error responses.
+- Add validation messages.
+- Add pagination.
+- Add API documentation using Swagger/OpenAPI or `API.md`.
+- Add a health-check endpoint:
+
+```text
+GET /api/health
+```
+
+### Deliverable
+
+- At least 15–20 meaningful backend tests
+- API documentation
+- Test execution instructions
+
+### Acceptance criteria
+
+- Tests run with one command.
+- All tests pass.
+- Every important API endpoint is documented.
+- API errors are predictable and readable.
+
+---
+
+## Phase 6: Deployment and Production Readiness  
+**Duration:** Days 24–26
+
+**Goal:** Make the project easy for a recruiter to try.
+
+### Tasks
+
+- Deploy the frontend.
+- Deploy the backend.
+- Configure production database.
+- Configure environment variables.
+- Add `.env.example`.
+- Configure CORS correctly.
+- Add production error handling.
+- Add a demo account with fake data.
+- Verify the complete production workflow.
+- Remove all real personal data.
+
+### Deliverable
+
+A live demo with:
+
+- Demo credentials
+- Sample complaints
+- Admin dashboard
+- Official dashboard
+- Anonymous tracking flow
+- Working file upload
+- Working status updates
+
+### Acceptance criteria
+
+A recruiter can open the link and understand the project within five minutes.
+
+---
+
+## Phase 7: Documentation and Portfolio Packaging  
+**Duration:** Days 27–29
+
+**Goal:** Convert the project into strong evidence for applications.
+
+### Update the README with
+
+1. Problem statement
+2. Solution overview
+3. Screenshots
+4. Demo link
+5. Architecture diagram
+6. User roles
+7. Main workflow
+8. Technology stack
+9. Security decisions
+10. ML evaluation
+11. Testing instructions
+12. Deployment instructions
+13. Future improvements
+
+Create:
+
+```text
+README.md
+ARCHITECTURE.md
+API.md
+SECURITY.md
+ML_EVALUATION.md
+.env.example
+```
+
+Record a 90-second demo:
+
+1. Submit an anonymous complaint.
+2. Track it using the token.
+3. Log in as admin.
+4. Assign it to an official.
+5. Update its status.
+6. Show the audit log.
+7. Show the security or ML warning.
+
+---
+
+## Phase 8: Resume and Interview Preparation  
+**Duration:** Day 30 and ongoing
+
+Use a final resume bullet similar to:
+
+> Built and deployed a privacy-focused grievance platform using Django REST Framework, React, MongoDB, and Firebase; implemented role-based access control, anonymous token-based tracking, complaint state transitions, audit logging, secure file uploads, and automated API tests.
+
+Prepare to explain:
+
+- Why you chose Django REST Framework
+- Why MongoDB was used
+- How anonymous tracking works
+- How role-based authorization is enforced
+- How you prevent unauthorized complaint access
+- How the status workflow works
+- How uploaded files are secured
+- How you evaluated sensitive-information detection
+- What you would change for 100,000 users
+- What limitations still exist
+
+## Final priority order
+
+If time becomes limited, complete the work in this order:
+
+1. Core complaint workflow
+2. Authorization and privacy
+3. Anonymous tracking
+4. Audit logs
+5. Automated tests
+6. Deployment
+7. README and demo
+8. ML evaluation
+9. Extra UI improvements
+
+The finished project should feel like a small, secure, tested product—not a collection of disconnected features.
